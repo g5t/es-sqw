@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "es-sqw"
+dynamic = ["version"]
+description = 'SQW output for essspectroscopy'
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "Gregory Tucker", email = "gregory.tucker@ess.eu" },
+]
+classifiers = [
+  "Development Status :: 2 - Alpha",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+    "essspectroscopy > 25.7.0"
+]
+
+[project.urls]
+Documentation = "https://github.com/g5t/es-sqw#readme"
+Issues = "https://github.com/g5t/es-sqw/issues"
+Source = "https://github.com/g5t/es-sqw"
+
+[tool.hatch.version]
+path = "src/es_sqw/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/es_sqw tests}"
+
+[tool.coverage.run]
+source_pkgs = ["es_sqw", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/es_sqw/__about__.py",
+]
+
+[tool.coverage.paths]
+es_sqw = ["src/es_sqw", "*/es-sqw/src/es_sqw"]
+tests = ["tests", "*/es-sqw/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
